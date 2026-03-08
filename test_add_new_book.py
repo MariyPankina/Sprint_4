@@ -26,11 +26,14 @@ class TestBooksCollector():
     def test_get_books_with_specific_genre_success(self, collector):
         collector.add_new_book('1001')
         collector.set_book_genre('1001', 'Фантастика')
+        collector.add_new_book('Мулан')
+        collector.set_book_genre('Мулан', 'Мультфильмы')
         assert '1001' in collector.get_books_with_specific_genre('Фантастика')
+        assert 'Мулан' not in collector.get_books_with_specific_genre('Фантастика')
 
     def test_get_books_genre_return_dict(self, collector):
         collector.add_new_book('New')
-        assert collector.get_books_genre()
+        assert collector.get_books_genre() == {'New': ''}
 
     def test_get_books_for_children_excludes_adult_genres(self, collector):
         collector.add_new_book('Мир')
@@ -61,6 +64,15 @@ class TestBooksCollector():
         collector.delete_book_from_favorites('Мулан')
         assert 'Мулан' not in collector.get_list_of_favorites_books()
 
+    def get_list_of_favorites_books(self, collector):
+        collector.add_new_book('1')
+        collector.add_book_in_favorites('1')
+        favorites = collector.get_list_of_favorites_books()
+        assert favorites[0] == '1'
+        assert len(favorites) == 1
 
-    
+    def test_get_book_genre_success(self, collector):
+        collector.add_new_book('It')
+        collector.set_book_genre('It', 'Ужасы')
+        assert collector.get_book_genre('It') == 'Ужасы'
     
